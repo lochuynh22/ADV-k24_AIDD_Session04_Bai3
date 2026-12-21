@@ -48,3 +48,11 @@ Codex viết khung theo mẫu Bài 2, commit khung rồi triển khai trực ti�
 - Số lượt gửi Antigravity là 0. Codex triển khai một lượt, không cần sửa lại mã sau kiểm thử.
 - Ngay sau triển khai đạt 8/8. Sau khi kiểm tra thủ công vẫn đạt 8/8.
 - Trong bước triển khai chỉ sửa `todo.js`. Khung và nhật ký được viết ở hai bước riêng.
+
+## 5. Kết quả `git log --oneline` sau ba commit của bài, trước khi bổ sung mục này
+
+```text
+cf36d70 Thêm lệnh undone
+8739d80 Yêu cầu: lệnh undone
+cd634b0 Điểm xuất phát
+```
