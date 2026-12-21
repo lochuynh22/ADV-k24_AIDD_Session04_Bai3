@@ -1,5 +1,4 @@
-// App Todo dòng lệnh theo HOP_DONG.md: add, list, done.
-// Bản dựng lại cố định của Lần 0 (người soạn viết, qua 8/8 test lần 0), dùng khi không còn repo buổi 2.
+// App Todo dòng lệnh: add, list, done, undone.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -52,9 +51,22 @@ function done(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function undone(args) {
+  const [text] = args;
+  if (text === undefined) fail('Thiếu số việc.');
+  if (!/^\d+$/.test(text)) fail(`Số việc không hợp lệ: "${text}".`);
+  const data = load();
+  const task = data.tasks.find(t => t.id === Number(text));
+  if (!task) fail(`Không có việc #${text}.`);
+  if (!task.done) fail(`Việc #${task.id} chưa xong.`);
+  task.done = false;
+  save(data);
+  console.log(`Đã mở lại #${task.id}: ${task.title}`);
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
+const commands = { add, list, done, undone };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | undone <số>');
 }
 commands[command](args);
